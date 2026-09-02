@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: ''
+      rosdep_skip_keys:
+        description: 'Space-separated list of rosdep keys to skip when installing dependencies (optional)'
+        required: false
+        type: string
+        default: ''
       extra_apt_packages:
         description: 'Space-separated list of additional apt packages to install (optional). Use for distro-specific dependencies, e.g. qtbase5-dev on Humble or qt6-base-dev on Jazzy+'
         required: false
@@ -97,7 +102,8 @@ jobs:
           source /opt/ros/${{ inputs.ros_distro }}/setup.bash
           cd ~/ros2_ws
           rosdep update
-          rosdep install --from-paths src --ignore-src -y --rosdistro ${{ inputs.ros_distro }}
+          rosdep install --from-paths src --ignore-src -y --rosdistro ${{ inputs.ros_distro }} \
+            ${{ inputs.rosdep_skip_keys != '' && format('--skip-keys "{0}"', inputs.rosdep_skip_keys) || '' }}
 
       - name: Compile
         shell: bash

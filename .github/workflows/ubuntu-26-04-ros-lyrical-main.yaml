@@ -15,4 +15,6 @@ jobs:
       ros_distro: lyrical
       container_image: osrf/ros:lyrical-desktop
       vcs_file: ros2-dvrk-main.vcs
+      rosdep_skip_keys: gscam
+      colcon_skip_packages: dvrk_video
       extra_apt_packages: qt6-base-dev
