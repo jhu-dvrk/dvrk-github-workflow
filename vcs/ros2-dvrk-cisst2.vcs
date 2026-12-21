@@ -7,6 +7,10 @@ repositories:
     type: git
     url: https://github.com/jhu-cisst/cisst-ros.git
     version: cisst2
+  cisst-saw/sawGenericInput:
+    type: git
+    url: https://github.com/jhu-saw/sawGenericInput.git
+    version: cisst2
   cisst-saw/sawTextToSpeech:
     type: git
     url: https://github.com/jhu-saw/sawTextToSpeech.git
@@ -35,6 +39,10 @@ repositories:
     type: git
     url: https://github.com/collaborative-robotics/ros2_crtk_matlab_client.git
     version: devel
+  dvrk/dvrk_arm_description:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_arm_description.git
+    version: devel
   dvrk/rqt_dvrk:
     type: git
     url: https://github.com/jhu-dvrk/rqt_dvrk.git
@@ -43,27 +51,51 @@ repositories:
     type: git
     url: https://github.com/jhu-dvrk/dvrk_python.git
     version: devel
+  dvrk/dvrk_simulator_base:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_simulator_base.git
+    version: devel
+  dvrk/dvrk_newton:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_newton.git
+    version: devel
+  dvrk/dvrk_isaac_sim:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_isaac_sim.git
+    version: devel
+  dvrk/dvrk_pybullet:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_pybullet.git
+    version: devel
   dvrk/dvrk_video:
     type: git
     url: https://github.com/jhu-dvrk/dvrk_video.git
     version: devel
+  dvrk/dvrk_camera_registration:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_camera_registration.git
+    version: main
   dvrk/dvrk_matlab:
     type: git
     url: https://github.com/jhu-dvrk/ros2_dvrk_matlab.git
     version: devel
   dvrk/dvrk_model:
     type: git
-    url: https://github.com/jhu-dvrk/ros2_dvrk_model.git
+    url: https://github.com/jhu-dvrk/dvrk_model.git
     version: devel
   dvrk/dvrk-gravity-compensation:
     type: git
     url: https://github.com/jhu-dvrk/dvrk-gravity-compensation.git
-    version: devel
+    version: ros2
   dvrk/dvrk_config_jhu:
     type: git
     url: https://github.com/jhu-dvrk/dvrk_config_jhu.git
     version: devel
-  dvrk/dESSJ-firmware:
+  dvrk/dvrk_console:
     type: git
-    url: https://github.com/jhu-dvrk/dESSJ-firmware.git
+    url: https://github.com/jhu-dvrk/dvrk_console.git
+    version: devel
+  dvrk/dvrk_data:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_data.git
     version: devel
