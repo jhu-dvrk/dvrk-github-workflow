@@ -11,5 +11,5 @@ jobs:
   build:
     uses: ./.github/workflows/_windows-build.yaml
     with:
-      cisst_saw_branch: devel
+      cisst_saw_branch: cisst2
 

@@ -14,7 +14,7 @@ jobs:
       ubuntu_version: ubuntu-26.04
       ros_distro: lyrical
       container_image: osrf/ros:lyrical-desktop
-      vcs_file: ros2-dvrk-devel.vcs
+      vcs_file: ros2-dvrk-cisst2.vcs
       rosdep_skip_keys: gscam
       colcon_skip_packages: dvrk_video
       extra_apt_packages: qt6-base-dev

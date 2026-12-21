@@ -14,5 +14,5 @@ jobs:
       ubuntu_version: ubuntu-24.04
       ros_distro: jazzy
       container_image: osrf/ros:jazzy-desktop
-      vcs_file: ros2-dvrk-devel.vcs
+      vcs_file: ros2-dvrk-cisst2.vcs
       extra_apt_packages: qt6-base-dev

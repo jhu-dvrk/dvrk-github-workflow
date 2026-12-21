@@ -7,7 +7,7 @@ on:
   workflow_call:
     inputs:
       cisst_saw_branch:
-        description: 'cisst-saw branch to build, e.g. main or devel'
+        description: 'Branch or tag to build for cisst and SAW repositories, e.g. cisst2'
         required: true
         type: string
 
@@ -23,12 +23,17 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Set up Python
+      id: setup-python
       uses: actions/setup-python@v5
       with:
         python-version: '3.12'
 
-    - name: Install Python build dependency
-      run: python -m pip install --upgrade numpy
+    - name: Install Python build dependencies
+      shell: pwsh
+      run: |
+        $pythonExecutable = '${{ steps.setup-python.outputs.python-path }}'
+        & $pythonExecutable -m pip install --upgrade numpy pybind11==3.1.0
+        if ($LASTEXITCODE -ne 0) { throw "Failed to install Python build dependencies" }
 
     - name: Install Qt
       uses: jurplel/install-qt-action@v4
@@ -52,45 +57,27 @@ jobs:
       working-directory: ${{ github.workspace }}
       run: vcpkg install --triplet x64-windows
 
-    - name: Get all repositories
-      env:
-        CISST_SAW_BRANCH: ${{ inputs.cisst_saw_branch }}
-      run: |
-        git clone --branch "$env:CISST_SAW_BRANCH" https://github.com/jhu-cisst/cisst-saw "${{ github.workspace }}/cisst-saw"
-        cd "${{ github.workspace }}/cisst-saw"
-        git checkout "$env:CISST_SAW_BRANCH"
-        git submodule update --init --recursive
-        git submodule foreach "git checkout $env:CISST_SAW_BRANCH"
-        git submodule foreach "git submodule update --init --recursive"
-
-    - name: Capture cisstNetlib hash
-      shell: bash
-      run: |
-        echo "CISSTNETLIB_HASH=$(git -C '${{ github.workspace }}/cisst-saw/cisstNetlib' rev-parse HEAD)" >> "$GITHUB_ENV"
-
-    - name: Cache cisstNetlib build
-      id: cache-cisstnetlib
-      uses: actions/cache@v4
-      with:
-        path: ${{ github.workspace }}/../cisstNetlib-install
-        key: ${{ runner.os }}-cisstnetlib-${{ inputs.cisst_saw_branch }}-${{ env.CISSTNETLIB_HASH }}
-
-    - name: Build cisstNetlib
-      if: steps.cache-cisstnetlib.outputs.cache-hit != 'true'
-      run: |
-        cmake -E make_directory "${{ github.workspace }}/cisstNetlib-build"
-        cd "${{ github.workspace }}/cisstNetlib-build"
-        cmake "${{ github.workspace }}/cisst-saw/cisstNetlib" -DcisstNetlib_LANGUAGE=C -DCMAKE_INSTALL_PREFIX="${{ github.workspace }}/../cisstNetlib-install"
-        cmake --build . --config Release
-        cmake --build . --target install
-
     - name: Create Build Environment
       run: cmake -E make_directory "${{ github.workspace }}/build"
 
     - name: Configure CMake
       working-directory: ${{ github.workspace }}/build
+      shell: pwsh
       run: |
-        cmake "${{ github.workspace }}/cisst-saw" -DCMAKE_BUILD_TYPE=Release "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" -DCMAKE_TOOLCHAIN_FILE="${{ env.VCPKG_INSTALLATION_ROOT }}/scripts/buildsystems/vcpkg.cmake" "-DCisstNetlib_DIR=${{ github.workspace }}/../cisstNetlib-install/share/cisstNetlib" -C "${{ github.workspace }}/.github/workflows/cmake-windows-cache.cmake"
+        $pythonExecutable = '${{ steps.setup-python.outputs.python-path }}'
+        $pythonRoot = & $pythonExecutable -c "import sys; print(sys.base_prefix)"
+        $pybind11Dir = & $pythonExecutable -m pybind11 --cmakedir
+        if ($LASTEXITCODE -ne 0) { throw "Failed to locate pybind11 CMake package" }
+        cmake "${{ github.workspace }}" `
+          "-DDVRK_GIT_BRANCH=${{ inputs.cisst_saw_branch }}" `
+          -DCMAKE_BUILD_TYPE=Release `
+          "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" `
+          "-DPython_EXECUTABLE:FILEPATH=$pythonExecutable" `
+          "-DPython_ROOT_DIR:PATH=$pythonRoot" `
+          "-Dpybind11_DIR:PATH=$pybind11Dir" `
+          -DPYBIND11_FINDPYTHON=ON `
+          "-DCMAKE_TOOLCHAIN_FILE=${{ env.VCPKG_INSTALLATION_ROOT }}/scripts/buildsystems/vcpkg.cmake" `
+          -C "${{ github.workspace }}/.github/workflows/cmake-windows-cache.cmake"
 
     - name: Build
       working-directory: ${{ github.workspace }}/build
