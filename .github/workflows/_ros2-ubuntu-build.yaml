@@ -93,10 +93,11 @@ jobs:
       - name: Create workspace and retrieve code
         shell: bash
         run: |
+          VCS_FILE="$PWD/vcs/${{ inputs.vcs_file }}"
           source /opt/ros/${{ inputs.ros_distro }}/setup.bash
           mkdir -p ~/ros2_ws/src
           cd ~/ros2_ws/src
-          vcs import --input "${{ github.workspace }}/vcs/${{ inputs.vcs_file }}" --recursive
+          vcs import --input "$VCS_FILE" --recursive
 
       - name: Install dependencies with rosdep
         shell: bash
