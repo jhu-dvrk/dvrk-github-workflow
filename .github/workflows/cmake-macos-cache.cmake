@@ -6,6 +6,9 @@ set (CISST_BUILD_SHARED_LIBS ON CACHE BOOL "")
 # Force compilation for optional libraries
 set (CISST_cisstRobot ON CACHE BOOL "")
 
+# XML parsing (still defaults ON in cisst2 when LibXml2 is found)
+set (CISST_cisstCommonXML OFF CACHE BOOL "")
+
 # Qt
 set (CISST_QT_VERSION "6" CACHE STRING "")
 set (CISST_HAS_QT6 ON CACHE BOOL "")
