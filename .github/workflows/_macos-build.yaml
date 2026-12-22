@@ -32,7 +32,7 @@ jobs:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
       run: |
-        brew install graphviz jsoncpp qt pkg-config cppunit eigen orocos-kdl pybind11 ccache python3 numpy
+        brew install graphviz jsoncpp qt pkg-config cppunit eigen orocos-kdl pybind11 spdlog ccache python3 numpy
         echo "/opt/homebrew/bin" >> $GITHUB_PATH
         echo "/opt/homebrew/opt/qt/bin" >> $GITHUB_PATH
 

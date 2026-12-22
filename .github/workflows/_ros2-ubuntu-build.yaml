@@ -73,7 +73,7 @@ jobs:
           echo "Dir::Cache::archives \"$APT_CACHE_DIR\";" | tee /etc/apt/apt.conf.d/10cache
           echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' | tee /etc/apt/apt.conf.d/01keep-debs
           apt-get update
-          apt-get install -y ccache ros-dev-tools python3-vcstool python3-colcon-common-extensions git libgraphviz-dev libcppunit-dev libjsoncpp-dev libhidapi-dev libevdev-dev pybind11-dev
+          apt-get install -y ccache ros-dev-tools python3-vcstool python3-colcon-common-extensions git libgraphviz-dev libcppunit-dev libjsoncpp-dev libspdlog-dev libhidapi-dev libevdev-dev pybind11-dev
           # GStreamer Python and GTK bindings without rosdep keys
           apt-get install -y python3-gst-1.0 gir1.2-gtk-3.0
           # Install optional distro-specific packages (e.g. Qt5 vs Qt6 dev libraries)
