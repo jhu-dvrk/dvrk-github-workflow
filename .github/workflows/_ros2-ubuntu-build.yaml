@@ -119,7 +119,7 @@ jobs:
           cd ~/ros2_ws
           colcon build \
             ${{ inputs.colcon_skip_packages != '' && format('--packages-skip {0}', inputs.colcon_skip_packages) || '' }} \
-            --cmake-args -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+            --cmake-args -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DAmp1394_BUILD_PYTHON=ON
 
       - name: ccache stats (after)
         run: ccache -s

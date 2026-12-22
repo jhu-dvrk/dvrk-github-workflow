@@ -9,6 +9,8 @@ include (FetchContent)
 set (CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 set (CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 set (CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+# Legacy output variable read by saw* CMakeLists when generating saw*Config.cmake
+set (LIBRARY_OUTPUT_PATH "${CMAKE_BINARY_DIR}/lib")
 
 FetchContent_Declare (cisst
   GIT_REPOSITORY https://github.com/jhu-cisst/cisst.git
